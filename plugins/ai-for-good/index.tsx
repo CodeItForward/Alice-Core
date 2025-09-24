@@ -79,7 +79,7 @@ export default {
           icon: <Activity size={18} className="text-orange-500" />
         },
         {
-          label: 'Module 1',
+          label: 'Prompt Engineering',
           path: '/ai-for-good/module-1',
           icon: <BookOpen size={16} className="text-purple-500" />,
           children: [
