@@ -522,30 +522,67 @@ const PromptEngineeringPage: React.FC = () => {
   };
 
   return (
-    <div className="h-full bg-gray-50">
-      {/* Header */}
-      <div className="bg-white p-4 border-b border-gray-200">
-        <div className="max-w-6xl mx-auto">
-          <div className="flex items-center justify-between">
-            <div>
-              <h3 className="text-xl font-bold text-gray-800">Prompt Engineering</h3>
-              <p className="text-gray-500">Create your comic strip using AI</p>
-            </div>
-            <div className="flex items-center space-x-4">
-              <button
-                onClick={handleClearComicStrip}
-                className="flex items-center text-red-600 hover:text-red-700"
+    <div className="h-full bg-gray-50 pt-24">
+      {/* Teammate Comic Modal */}
+      {showTeammateComic && (
+        <div className="bg-black bg-opacity-50 fixed inset-0 z-50 flex items-center justify-center p-4">
+          <div className="bg-white rounded-lg p-6 max-w-2xl w-full mx-4">
+            <div className="flex justify-between items-center mb-4">
+              <h3 className="text-xl font-bold">{selectedTeammate?.user.DisplayName}'s Comic Strip</h3>
+              <button 
+                onClick={handleCloseTeammateComic}
+                className="p-2 hover:bg-gray-100 rounded-full transition-colors duration-200"
               >
-                <X size={16} className="mr-2" />
-                Clear Comic Strip
+                <X size={20} />
               </button>
+            </div>
+            {teammateComicLoading ? (
+              <div className="text-gray-500">Loading comic strip...</div>
+            ) : teammateComicError ? (
+              <div className="text-red-500">{teammateComicError}</div>
+            ) : (
+              <div className="grid grid-cols-2 gap-4">
+                {teammateComicPanels.map(panel => (
+                  <div key={panel.id} className="bg-gray-100 rounded-lg p-2 flex flex-col items-center">
+                    {panel.imageUrl ? (
+                      <img src={panel.imageUrl} alt={`Panel ${panel.id}`} className="w-full h-40 object-contain rounded mb-2" />
+                    ) : (
+                      <div className="w-full h-40 flex items-center justify-center text-gray-400 bg-gray-200 rounded mb-2">No Image</div>
+                    )}
+                    <div className="text-xs text-gray-700 text-center">{panel.caption}</div>
+                  </div>
+                ))}
+              </div>
+            )}
+          </div>
+        </div>
+      )}
+      
+      {/* Main Content Area */}
+      <div className="flex flex-col h-full">
+        {/* Header */}
+        <div className="bg-white p-4 border-b border-gray-200">
+          <div className="max-w-6xl mx-auto">
+            <div className="flex items-center justify-between">
+              <div>
+                <h3 className="text-xl font-bold text-gray-800">Prompt Engineering</h3>
+                <p className="text-gray-500">Create your comic strip using AI</p>
+              </div>
+              <div className="flex items-center space-x-4">
+                <button
+                  onClick={handleClearComicStrip}
+                  className="flex items-center text-red-600 hover:text-red-700"
+                >
+                  <X size={16} className="mr-2" />
+                  Clear Comic Strip
+                </button>
+              </div>
             </div>
           </div>
         </div>
-      </div>
 
-      {/* Main Content */}
-      <div className="flex-1 overflow-y-auto p-6 bg-gray-50">
+        {/* Content */}
+        <div className="flex-1 overflow-y-auto p-6 bg-gray-50">
         <div className="max-w-6xl mx-auto">
           <div className="bg-white rounded-lg shadow-sm border border-gray-200 p-6">
             <div className="flex overflow-hidden">
@@ -701,8 +738,9 @@ const PromptEngineeringPage: React.FC = () => {
           </div>
         </div>
       </div>
+    </div>
 
-      {/* Teammate Comics List */}
+    {/* Teammate Comics List */}
       <div className="bg-white border-t border-gray-200 p-6">
         <div className="max-w-6xl mx-auto">
           <h3 className="text-lg font-semibold mb-2 text-purple-800">View Teammates Comics</h3>

@@ -91,31 +91,32 @@ export default {
             { label: 'Design Thinking', path: '/ai-for-good/mind-map', icon: <Activity size={16} className="text-orange-500" />, type: 'activity', status: 'not-started' },
             { label: 'AI Safety', path: '/ai-for-good/ai-ethics', icon: <BookOpen size={16} className="text-purple-500" />, type: 'reading', status: 'not-started' },
           ]
-        },
-        {
-          label: 'Module 2',
-          path: '/ai-for-good/module-2',
-          icon: <BookOpen size={16} className="text-green-500" />,
-          children: [
-            { label: 'Module 2 Welcome', path: '/ai-for-good/module-2-welcome', icon: <Video size={16} className="text-blue-500" />, type: 'video', status: 'not-started' }
-          ]
-        },
-        {
-          label: 'Module 3',
-          path: '/ai-for-good/module-3',
-          icon: <BookOpen size={16} className="text-yellow-500" />,
-          children: [
-            { label: 'Module 3 Welcome', path: '/ai-for-good/module-3-welcome', icon: <Video size={16} className="text-blue-500" />, type: 'video', status: 'not-started' }
-          ]
-        },
-        {
-          label: 'Module 4',
-          path: '/ai-for-good/module-4',
-          icon: <BookOpen size={16} className="text-pink-500" />,
-          children: [
-            { label: 'Module 4 Welcome', path: '/ai-for-good/module-4-welcome', icon: <Video size={16} className="text-blue-500" />, type: 'video' }
-          ]
         }
+        // Modules 2, 3, and 4 are temporarily hidden
+        // {
+        //   label: 'Module 2',
+        //   path: '/ai-for-good/module-2',
+        //   icon: <BookOpen size={16} className="text-green-500" />,
+        //   children: [
+        //     { label: 'Module 2 Welcome', path: '/ai-for-good/module-2-welcome', icon: <Video size={16} className="text-blue-500" />, type: 'video', status: 'not-started' }
+        //   ]
+        // },
+        // {
+        //   label: 'Module 3',
+        //   path: '/ai-for-good/module-3',
+        //   icon: <BookOpen size={16} className="text-yellow-500" />,
+        //   children: [
+        //     { label: 'Module 3 Welcome', path: '/ai-for-good/module-3-welcome', icon: <Video size={16} className="text-blue-500" />, type: 'video', status: 'not-started' }
+        //   ]
+        // },
+        // {
+        //   label: 'Module 4',
+        //   path: '/ai-for-good/module-4',
+        //   icon: <BookOpen size={16} className="text-pink-500" />,
+        //   children: [
+        //     { label: 'Module 4 Welcome', path: '/ai-for-good/module-4-welcome', icon: <Video size={16} className="text-blue-500" />, type: 'video' }
+        //   ]
+        // }
       ]
     }
   ],
