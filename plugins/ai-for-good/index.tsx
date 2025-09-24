@@ -78,12 +78,12 @@ export default {
           path: '/ai-for-good/chat',
           icon: <Activity size={18} className="text-orange-500" />
         },
+        { label: 'Intro to AI', path: '/ai-for-good/intro-to-ai', icon: <Video size={16} className="text-blue-500" />, type: 'video', status: 'in-progress' },
         {
           label: 'Prompt Engineering',
           path: '/ai-for-good/module-1',
           icon: <BookOpen size={16} className="text-purple-500" />,
           children: [
-            { label: 'Intro to AI', path: '/ai-for-good/intro-to-ai', icon: <Video size={16} className="text-blue-500" />, type: 'video', status: 'in-progress' },
             { label: 'Game Time', path: '/ai-for-good/game-time', icon: <Activity size={16} className="text-orange-500" />, type: 'activity', status: 'not-started' },
             { label: 'Prompt Best Practices', path: '/ai-for-good/prompt-best-practices', icon: <BookOpen size={16} className="text-purple-500" />, type: 'reading', status: 'not-started' },
             { label: 'Prompt Engineering', path: '/ai-for-good/prompt-engineering', icon: <Activity size={16} className="text-orange-500" />, type: 'activity', status: 'not-started' },
